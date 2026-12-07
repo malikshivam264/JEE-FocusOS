@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-handwriting: 'Kalam', cursive;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #090C12;
+    color: #F1F5F9;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-handwriting {
+    font-family: var(--font-handwriting);
+  }
+}
+
+/* Custom subtle scrollbars for dark mode */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Safe area padding helpers for iPhone Dynamic Island / Notch & Home Indicator */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* KaTeX dark mode polish */
+.katex {
+  font-size: 1.04em;
+  color: #F8FAFC;
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0.25rem;
+}
+
+.katex-display::-webkit-scrollbar {
+  height: 4px;
+}
+
+/* Authentic Topper Handwritten Notebook Paper Styling */
+.notebook-paper {
+  background-color: #FCF9F0;
+  color: #1B2A4A;
+  background-image:
+    linear-gradient(to right, transparent 44px, rgba(225, 102, 114, 0.28) 44px, rgba(225, 102, 114, 0.28) 45.5px, transparent 45.5px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(100, 130, 175, 0.16) 31px,
+      rgba(100, 130, 175, 0.16) 32px
+    );
+  background-size: 100% 32px;
+  background-position: 0 12px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media (max-width: 640px) {
+  .notebook-paper {
+    background-image:
+      linear-gradient(to right, transparent 22px, rgba(225, 102, 114, 0.24) 22px, rgba(225, 102, 114, 0.24) 23.5px, transparent 23.5px),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(100, 130, 175, 0.16) 31px,
+        rgba(100, 130, 175, 0.16) 32px
+      );
+  }
+}
+
+/* Dark ink KaTeX equations inside the light cream notebook paper */
+.notebook-paper .katex,
+.notebook-paper .katex * {
+  color: #132240 !important;
+}
+
+.notebook-paper strong {
+  color: #0F172A !important;
+}
+
+/* Clean Offline Print / Save-as-PDF Mode for Handwritten Short Notes */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .notebook-page-sheet {
+    page-break-after: always;
+    break-after: page;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+  }
+
+  .notebook-page-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

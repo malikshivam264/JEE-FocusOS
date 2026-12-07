@@ -1,0 +1,6 @@
+{
+  "name": "JEE FocusOS",
+  "description": "Dark-mode-first JEE Main & Advanced study operating system with Focus Timer, Wake Lock, Web Audio soundscapes, AI Smart Day Planner, Note & Formula Studio, KaTeX rendering, CBT Mock tests, Mistake Vault, and Photo Doubt Solver.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
